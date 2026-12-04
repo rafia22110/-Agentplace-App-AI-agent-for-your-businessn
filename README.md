@@ -1,7 +1,9 @@
-# Bayfront Event Site
+# Exploratorium Competition Submission
 
-Standalone static website copied from `events-os.html` in the preparation repository `rafia22110/maestroaiagentgames26`.
+This repository contains the branded Agentplace submission site copied from `openbot/competition-preview.html` in `rafia22110/maestroaiagentgames26` at branch `codex/site-preview`.
 
-The site is served from `index.html`; its styles, scripts, and imagery are embedded in that file, so no build step is required. The concierge endpoint is unset, so the bot panel is a visual demonstration and does not contact venue staff.
+- `index.html` is the live landing page.
+- `competition-preview.html` preserves the original preview path.
+- `board/source/agent-games-timeline.html` supports the linked event timeline.
 
-Source: https://github.com/rafia22110/maestroaiagentgames26
+The page is deployed on Vercel from `main`. The source HTML's `pier15-bot-endpoint` and `agentplace-agent-url` metadata are empty, so the bot integration remains unconfigured, matching the provided preview.
