@@ -562,31 +562,45 @@ $('[data-source="special"]').click();
   const agentUrl="https://flpqnd3pcejr.run.agentplace.io/";
   let assistant=null;
   let started=false;
+  let isOpen=false;
   const host=()=>document.querySelector(".agentplace-embed-host");
   const setVisible=(visible)=>{
     const root=host();
     if(root) root.classList.toggle("agentplace-site-open",visible);
+    if(launcher) launcher.setAttribute("aria-expanded",String(visible));
   };
   const openEmily=()=>{
-    if(!assistant) return;
+    if(!assistant||isOpen) return;
+    isOpen=true;
     setVisible(true);
     assistant.open().catch(()=>{
+      isOpen=false;
       setVisible(true);
       if(launcher) launcher.setAttribute("aria-label","Emily is temporarily unavailable. Please try again shortly.");
     });
   };
+  const closeEmily=()=>{
+    if(!assistant||!isOpen) return;
+    isOpen=false;
+    assistant.close().catch(()=>{
+      isOpen=true;
+      setVisible(true);
+    });
+  };
+  const toggleEmily=()=>isOpen?closeEmily():openEmily();
   const start=()=>{
     if(started||!window.AgentplaceAssistant) return;
     started=true;
     try{
       assistant=window.AgentplaceAssistant.init({agentUrl,controls:"compact"});
       if(assistant.on){
-        assistant.on("closed",()=>setVisible(false));
-        assistant.on("collapsed",()=>setVisible(false));
-        assistant.on("close",()=>setVisible(false));
+        assistant.on("open",()=>{isOpen=true;setVisible(true);});
+        assistant.on("expanded",()=>{isOpen=true;setVisible(true);});
+        assistant.on("closed",()=>{isOpen=false;setVisible(false);});
+        assistant.on("collapsed",()=>{isOpen=false;setVisible(false);});
+        assistant.on("close",()=>{isOpen=false;setVisible(false);});
       }
-      if(launcher) launcher.addEventListener("click",openEmily);
-      setVisible(true);
+      if(launcher) launcher.addEventListener("click",toggleEmily);
       openEmily();
     }catch(error){
       started=false;
