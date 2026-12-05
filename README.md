@@ -6,4 +6,4 @@ This repository contains the branded Agentplace submission site copied from `ope
 - `competition-preview.html` preserves the original preview path.
 - `board/source/agent-games-timeline.html` supports the linked event timeline.
 
-The page is deployed on Vercel from `main`. It includes a glassmorphism visual layer, scroll reveals, tab transitions, accessible auto-moving galleries with pause controls, and a liquid loading screen. The page remains a standalone HTML/CSS/JS site. The source HTML's `pier15-bot-endpoint` and `agentplace-agent-url` metadata are empty, so the bot integration remains unconfigured, matching the provided preview.
+The page is deployed on Vercel from `main`. The floating Agentplace launcher is reserved as the connection point for the upcoming integration; its destination will be set when the published agent's embed details are supplied.
