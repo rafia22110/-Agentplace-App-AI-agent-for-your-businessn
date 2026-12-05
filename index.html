@@ -556,7 +556,12 @@ $('[data-source="special"]').click();
   width:1px!important;height:1px!important;min-width:1px!important;max-width:1px!important;
   min-height:1px!important;max-height:1px!important;overflow:hidden!important
 }
-.agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="expanded"]{
+.agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="collapsed"]{
+  top:auto!important;left:auto!important;right:22px!important;bottom:88px!important;
+  width:min(360px,calc(100vw - 32px))!important;max-height:calc(100dvh - 104px)!important;
+  border-radius:22px;background:transparent
+}
+.agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog:is([data-mode="expanded"],[data-mode="closing"]){
   top:auto!important;left:auto!important;right:22px!important;bottom:88px!important;
   width:min(320px,calc(100vw - 32px))!important;
   height:min(420px,calc(100vh - 120px))!important;
@@ -578,7 +583,8 @@ $('[data-source="special"]').click();
 }
 @media(max-width:520px){
   .agentplace-embed-host:not(.agentplace-site-open) .agentplace-embed-dialog{right:12px!important;bottom:82px!important}
-  .agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="expanded"]{
+  .agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="collapsed"]{right:12px!important;bottom:82px!important}
+  .agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog:is([data-mode="expanded"],[data-mode="closing"]){
     right:12px!important;bottom:82px!important;width:calc(100vw - 24px)!important;
     height:min(440px,calc(100vh - 104px))!important;
     height:min(440px,calc(100dvh - 104px))!important;
@@ -587,65 +593,43 @@ $('[data-source="special"]').click();
 }
 @media(prefers-reduced-motion:reduce){.agentplace-launcher.agentplace-inviting{animation:none}}
 </style>
-<script id="agentplace-sdk" src="https://agentplace.io/admin/embed/v1.js" data-agent-url="https://flpqnd3pcejr.run.agentplace.io/" data-controls="compact" async></script>
+<script id="agentplace-sdk" src="https://agentplace.io/admin/embed/v1.js" data-agent-url="https://flpqnd3pcejr.run.agentplace.io/" data-controls="input" async></script>
 <script id="agentplace-site-embed-bridge">
-(()=> {
-  const launcher=document.getElementById("agentplace-launcher");
-  const sdk=document.getElementById("agentplace-sdk");
-  const agentUrl="https://flpqnd3pcejr.run.agentplace.io/";
-  let assistant=null;
-  let started=false;
-  let isOpen=false;
-  const host=()=>document.querySelector(".agentplace-embed-host");
-  const setVisible=(visible)=>{
-    const root=host();
-    if(root) root.classList.toggle("agentplace-site-open",visible);
-    if(launcher) launcher.setAttribute("aria-expanded",String(visible));
-  };
-  const openEmily=()=>{
-    if(!assistant||isOpen) return;
-    isOpen=true;
-    setVisible(true);
-    assistant.open().catch(()=>{
-      isOpen=false;
-      setVisible(true);
-      if(launcher) launcher.setAttribute("aria-label","The event assistant is temporarily unavailable. Please try again shortly.");
-    });
-  };
-  const closeEmily=()=>{
-    if(!assistant||!isOpen) return;
-    isOpen=false;
-    assistant.close().catch(()=>{
-      isOpen=true;
-      setVisible(true);
-    });
-  };
-  const toggleEmily=()=>isOpen?closeEmily():openEmily();
-  const start=()=>{
-    if(started||!window.AgentplaceAssistant) return;
-    started=true;
-    try{
-      assistant=window.AgentplaceAssistant.init({agentUrl,controls:"compact"});
-      if(assistant.on){
-        assistant.on("open",()=>{isOpen=true;setVisible(true);});
-        assistant.on("expanded",()=>{isOpen=true;setVisible(true);});
-        assistant.on("closed",()=>{isOpen=false;setVisible(false);});
-        assistant.on("collapsed",()=>{isOpen=false;setVisible(false);});
-        assistant.on("close",()=>{isOpen=false;});
-      }
-      
-      if(launcher){
-        launcher.addEventListener("click",toggleEmily);
-        requestAnimationFrame(()=>launcher.classList.add("agentplace-inviting"));
-        window.setTimeout(()=>launcher.classList.remove("agentplace-inviting"),3000);
-      }}catch(error){
-      started=false;
-      if(launcher) launcher.setAttribute("aria-label","The event assistant is temporarily unavailable. Please try again shortly.");
+(() => {
+  const launcher = document.getElementById("agentplace-launcher");
+  const sdk = document.getElementById("agentplace-sdk");
+  let assistant;
+  let voiceActive = false;
+
+  function showInput(visible) {
+    document.querySelector(".agentplace-embed-host")?.classList.toggle("agentplace-site-open", visible);
+    launcher.setAttribute("aria-expanded", String(visible));
+  }
+
+  function toggleInput() {
+    const visible = launcher.getAttribute("aria-expanded") === "true";
+    showInput(!visible);
+    if (visible) {
+      if (voiceActive) assistant.stopVoice().catch(() => showInput(true));
+      assistant.close().catch(() => {});
     }
-  };
-  if(window.AgentplaceAssistant) start();
-  if(sdk) sdk.addEventListener("load",start,{once:true});
-  document.addEventListener("DOMContentLoaded",start,{once:true});
+  }
+
+  function start() {
+    if (assistant || !window.AgentplaceAssistant) return;
+    assistant = window.AgentplaceAssistant.init({
+      agentUrl: sdk.dataset.agentUrl,
+      controls: sdk.dataset.controls
+    });
+    assistant.on("closed", () => showInput(false));
+    assistant.on("voicechange", event => { voiceActive = event.active; });
+    launcher.addEventListener("click", toggleInput);
+    launcher.classList.add("agentplace-inviting");
+    window.setTimeout(() => launcher.classList.remove("agentplace-inviting"), 3000);
+  }
+
+  sdk.addEventListener("load", start, {once: true});
+  start();
 })();
 </script>
 
