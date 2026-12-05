@@ -558,19 +558,25 @@ $('[data-source="special"]').click();
 }
 .agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="expanded"]{
   top:auto!important;left:auto!important;right:22px!important;bottom:88px!important;
-  width:min(400px,calc(100vw - 32px))!important;
-  height:min(640px,calc(100vh - 112px))!important;
-  height:min(640px,calc(100dvh - 112px))!important;
-  max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 112px)!important;
-  border-radius:22px!important;box-shadow:0 22px 64px rgba(0,0,0,.52)!important;overflow:hidden!important
+  width:min(360px,calc(100vw - 32px))!important;
+  height:min(560px,calc(100vh - 120px))!important;
+  height:min(560px,calc(100dvh - 120px))!important;
+  max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 120px)!important;
+  padding:0!important;border:1px solid rgba(206,255,0,.28)!important;border-radius:22px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(12,16,22,.56) 48%,rgba(12,16,22,.38))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;backdrop-filter:blur(22px) saturate(155%)!important;
+  box-shadow:0 22px 64px rgba(0,0,0,.46),0 0 24px rgba(206,255,0,.12),inset 0 1px rgba(255,255,255,.32)!important;
+  overflow:hidden!important
 }
+.agentplace-embed-dialog iframe{border-radius:21px;background:transparent}
 .agentplace-embed-fallback a{display:none!important}
 @media(max-width:520px){
-  .agentplace-embed-host:not(.agentplace-site-open) .agentplace-embed-dialog{right:16px!important;bottom:86px!important}
+  .agentplace-embed-host:not(.agentplace-site-open) .agentplace-embed-dialog{right:12px!important;bottom:82px!important}
   .agentplace-embed-host.agentplace-site-open .agentplace-embed-dialog[data-mode="expanded"]{
-    right:16px!important;bottom:86px!important;width:calc(100vw - 32px)!important;
-    height:min(640px,calc(100dvh - 108px))!important;max-width:calc(100vw - 32px)!important;
-    max-height:calc(100dvh - 108px)!important
+    right:12px!important;bottom:82px!important;width:calc(100vw - 24px)!important;
+    height:min(560px,calc(100vh - 106px))!important;
+    height:min(560px,calc(100dvh - 106px))!important;
+    max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 106px)!important
   }
 }
 </style>
