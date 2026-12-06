@@ -634,4 +634,40 @@ $('[data-source="special"]').click();
 })();
 </script>
 
+
+<script id="emily-summary-bridge">
+(() => {
+  const agentOrigin = "https://flpqnd3pcejr.run.agentplace.io";
+  let report;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "View / Print event summary";
+  button.hidden = true;
+  button.className = "btn";
+  button.style.cssText = "position:fixed;right:22px;bottom:100px;z-index:99999;background:rgba(12,16,22,.94);color:#fff;border:1px solid rgba(206,255,0,.5);border-radius:18px;padding:12px 18px;backdrop-filter:blur(18px)";
+  document.body.appendChild(button);
+  const status = document.createElement("span");
+  status.setAttribute("role","status");
+  status.style.cssText="position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";
+  document.body.appendChild(status);
+  window.addEventListener("message", event => {
+    if (event.origin !== agentOrigin || event.data?.type !== "exploratorium:event-summary") return;
+    const trusted = Array.from(document.querySelectorAll(".agentplace-embed-host iframe")).some(frame => frame.contentWindow === event.source);
+    if (!trusted) return;
+    const s = event.data.summary;
+    if (!s || typeof s !== "object" || typeof s.occasion !== "string" || !s.occasion.trim()) return;
+    const keys = [["organizers","Organizer"],["date","Date"],["time","Hours"],["timezone","Time zone"],["venue","Space"],["guests","Guests and format"],["budget","Stated budget"],["availability","Calendar status"],["music","Music"],["menu","Menu"],["design","Design"]];
+    report = {preview:false,title:s.occasion.slice(0,500),fields:keys.filter(([k])=>typeof s[k]==="string"&&s[k].trim()).map(([k,label])=>[label,s[k].slice(0,5000)]),status:typeof s.availability==="string"?s.availability:"Calendar status not supplied",followups:Array.isArray(s.openItems)?s.openItems.filter(x=>typeof x==="string").slice(0,30):[]};
+    button.hidden=false;
+    status.textContent="Your written event summary is ready. Use View / Print event summary to review and save it.";
+  });
+  button.addEventListener("click",()=>{
+    if(!report)return;
+    const bytes=new TextEncoder().encode(JSON.stringify(report));
+    const encoded=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join("")).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    window.open("/event-summary.html#data="+encoded,"_blank","noopener");
+  });
+})();
+</script>
+
 </body></html>
