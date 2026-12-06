@@ -170,6 +170,13 @@ html.is-loading .liquid-loader{opacity:1;visibility:visible}
   .panel.motion-panel-enter{animation:none}
 }
 </style>
+<style>
+.ag-competition-badge{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;justify-content:center;text-align:center;flex-wrap:wrap;align-items:center;gap:.35rem .85rem;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:0;padding:.4rem .65rem;border:1px solid rgba(223,191,131,.3);border-radius:16px;background:rgba(15,23,42,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#e2e8f0;font:400 .72rem/1.35 system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ag-competition-badge a{color:#f3e4c5;font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ag-competition-badge a:hover{color:#fff}
+.ag-competition-badge a:focus-visible{outline:2px solid #f3e4c5;outline-offset:4px;border-radius:3px}
+@media(max-width:640px){.ag-competition-badge{gap:.2rem .45rem;padding:.35rem .55rem}}
+</style>
 </head>
 <body>
 
@@ -215,6 +222,10 @@ html.is-loading .liquid-loader{opacity:1;visibility:visible}
       </div>
     </div>
     <div class="cube-stage glass" aria-label="Rotating 3D glass cube with a transparent Exploratorium cutout">
+      <aside class="ag-competition-badge" aria-label="Agent Games Competition Attribution">
+        <span>Demo agent · Not affiliated with Exploratorium</span>
+        <a href="https://luma.com/vg2hvdre?pk=g-At7zRRJbcf3AdQ7" target="_blank" rel="noopener noreferrer">Built for Agent Games · Make your own <span aria-hidden="true">↗</span></a>
+      </aside>
       <div class="cube-ring" aria-hidden="true"></div>
       <div class="cube" id="cube" role="img" aria-label="Transparent background-free logo fitted to six rotating glass cube faces">
         <div class="face f-front"><span>VENUES</span></div><div class="face f-back"><span>MEDIA</span></div><div class="face f-right"><span>CONFERENCES</span></div><div class="face f-left"><span>GALLERIES</span></div><div class="face f-top"><span>PIER 15</span></div><div class="face f-bottom"><span>EVENTS</span></div>
