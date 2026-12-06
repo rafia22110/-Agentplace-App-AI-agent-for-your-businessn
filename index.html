@@ -635,12 +635,14 @@ $('[data-source="special"]').click();
 </script>
 
 
+<style>#emily-summary-button[hidden]{display:none!important}</style>
 <script id="emily-summary-bridge">
 (() => {
   const agentOrigin = "https://flpqnd3pcejr.run.agentplace.io";
   let report;
   const button = document.createElement("button");
   button.type = "button";
+  button.id = "emily-summary-button";
   button.textContent = "View / Print event summary";
   button.hidden = true;
   button.className = "btn";
