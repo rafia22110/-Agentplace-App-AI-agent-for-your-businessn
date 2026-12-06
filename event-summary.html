@@ -64,14 +64,14 @@ const sample={
  followups:["Approved catering options","Music and DJ options","Guest list and invitation planning"]
 };
 function decodePayload(){
- const encoded=new URLSearchParams(location.search).get("data");
+ const encoded=new URLSearchParams(location.hash.slice(1)).get("data") || new URLSearchParams(location.search).get("data");
  if(!encoded)return sample;
  try{
   const normalized=encoded.replace(/-/g,"+").replace(/_/g,"/");
   const binary=atob(normalized);
   const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
   return JSON.parse(new TextDecoder().decode(bytes));
- }catch{return sample}
+ }catch{return {title:"Summary could not be loaded",fields:[],status:"Return to the event website and reopen your summary.",followups:[]}}
 }
 const report=decodePayload();
 document.title=(report.title||"Event summary")+" | Exploratorium Pier 15";
