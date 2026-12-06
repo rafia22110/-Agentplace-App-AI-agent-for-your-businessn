@@ -170,6 +170,13 @@ html.is-loading .liquid-loader{opacity:1;visibility:visible}
   .panel.motion-panel-enter{animation:none}
 }
 </style>
+<style>
+.ag-competition-badge{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .85rem;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 14px;padding:.6rem .9rem;border:1px solid rgba(223,191,131,.3);border-radius:16px;background:rgba(15,23,42,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#e2e8f0;font:400 .78rem/1.45 system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ag-competition-badge a{color:#f3e4c5;font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ag-competition-badge a:hover{color:#fff}
+.ag-competition-badge a:focus-visible{outline:2px solid #f3e4c5;outline-offset:4px;border-radius:3px}
+@media(max-width:640px){.ag-competition-badge{gap:.25rem .65rem;padding:.65rem .8rem}}
+</style>
 </head>
 <body>
 
@@ -207,6 +214,10 @@ html.is-loading .liquid-loader{opacity:1;visibility:visible}
       </div>
       <p class="preview-note">Independent concept based on public information. Not affiliated with the Exploratorium. Prices and availability must be confirmed with the venue team.</p>
       <div class="meta-row"><span class="chip"><b>6</b> rentable spaces</span><span class="chip"><b>3,500</b> max standing</span><span class="chip"><b>650+</b> exhibits</span><span class="chip">LEED platinum · Pier 15</span></div>
+      <aside class="ag-competition-badge" aria-label="Agent Games Competition Attribution">
+        <span>Demo agent · Not affiliated with Exploratorium</span>
+        <a href="https://luma.com/vg2hvdre?pk=g-At7zRRJbcf3AdQ7" target="_blank" rel="noopener noreferrer">Built for Agent Games · Make your own <span aria-hidden="true">↗</span></a>
+      </aside>
       <div class="feature-strip glass">
         <div class="feature-thumb" id="feature-thumb"></div>
         <div class="feature-text"><small id="feature-kicker">Featured collection</small><strong id="feature-title">Holiday Parties</strong><span id="feature-desc"></span></div>
