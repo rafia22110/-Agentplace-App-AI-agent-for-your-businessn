@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Event Summary | Exploratorium Pier 15</title>
+<style>
+:root{color-scheme:light;--ink:#18313d;--muted:#5f7078;--line:#d9e2e4;--sea:#19695f;--gold:#b48a4b;--paper:#fff;--wash:#f2f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f1;color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",sans-serif}
+.actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:12px;padding:14px;background:rgba(237,242,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+button{font:inherit;font-weight:650;border:1px solid var(--sea);border-radius:999px;padding:10px 20px;cursor:pointer}
+button.primary{background:var(--sea);color:white}button.secondary{background:white;color:var(--sea)}
+.sheet{width:min(900px,calc(100% - 32px));margin:34px auto 60px;background:var(--paper);padding:clamp(24px,5vw,64px);box-shadow:0 20px 60px rgba(20,45,48,.12);border:1px solid var(--line)}
+.brand{color:var(--sea);font-size:.78rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:.6rem 0 .2rem;font:500 clamp(2rem,5vw,3.2rem)/1.08 Georgia,serif;letter-spacing:-.035em}
+.subtitle{margin:0;color:var(--muted)}
+.sample{margin:24px 0;padding:10px 14px;background:#fff5df;border:1px solid #ead5aa;color:#6d5428;font-size:.9rem}
+h2{margin:34px 0 12px;font:650 1rem/1.3 "Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sea)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{width:33%;font-weight:650;color:var(--muted)}
+.status{background:var(--wash);padding:16px 18px;border-left:3px solid var(--gold);margin:18px 0}
+.checklist{display:grid;gap:10px;list-style:none;padding:0}.checklist li{display:flex;gap:12px;align-items:flex-start}.box{width:18px;height:18px;border:1.4px solid #819397;border-radius:4px;flex:none;margin-top:3px}
+.note{font-size:.9rem;color:var(--muted);margin-top:28px}
+a{color:var(--sea)}footer{padding-top:22px;margin-top:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+@media print{body{background:white}.actions{display:none}.sheet{width:100%;margin:0;padding:12mm;border:0;box-shadow:none}.sample{background:white}a{color:inherit;text-decoration:none}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<nav class="actions" aria-label="Document actions">
+<button class="primary" id="save">Download / Print PDF</button>
+<button class="secondary" id="back">Back to event website</button>
+</nav>
+<main class="sheet">
+<div class="brand">Exploratorium · Pier 15 · San Francisco</div>
+<h1 id="title">Event summary</h1>
+<p class="subtitle">Your planning details to review at home</p>
+<p class="sample" id="sample">Preview-only sample. This is not a real client or booking. No calendar check was made, no event was created, and no email was sent.</p>
+<h2>Event details</h2>
+<table><tbody id="details"></tbody></table>
+<div class="status" id="status"></div>
+<h2>Planning follow-up</h2>
+<p>We’ll send these options separately so you can review them at home.</p>
+<ul class="checklist" id="followups"></ul>
+<p class="note">This is a planning summary. It is not a signed venue rental agreement or a confirmed venue hold. Final layout and event details remain subject to venue review.</p>
+<footer>Exploratorium Event Rentals · <a href="https://www.exploratorium.edu/rentals">exploratorium.edu/rentals</a></footer>
+</main>
+<script>
+const sample={
+ preview:true,
+ title:"Team celebration",
+ fields:[
+  ["Organizer","Dana Chen"],
+  ["Date","November 14, 2028"],
+  ["Hours","6–10 p.m. Pacific"],
+  ["Space","Fisher Bay Terrace"],
+  ["Guests and format","72 guests, standing reception"],
+  ["Stated budget","$15,000"],
+  ["Availability and booking status","Not checked; not booked"],
+  ["Music","Acoustic set followed by a DJ"],
+  ["Menu","Vegetarian passed bites"]
+ ],
+ status:"The brochure lists Fisher Bay Terrace for standing receptions of up to 125. 72 guests is within that estimate. Final layout and use remain subject to venue review.",
+ followups:["Approved catering options","Music and DJ options","Guest list and invitation planning"]
+};
+function decodePayload(){
+ const encoded=new URLSearchParams(location.search).get("data");
+ if(!encoded)return sample;
+ try{
+  const normalized=encoded.replace(/-/g,"+").replace(/_/g,"/");
+  const binary=atob(normalized);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+ }catch{return sample}
+}
+const report=decodePayload();
+document.title=(report.title||"Event summary")+" | Exploratorium Pier 15";
+document.getElementById("title").textContent=report.title||"Event summary";
+document.getElementById("sample").hidden=report.preview!==true;
+document.getElementById("status").textContent=report.status||"Planning status will be included in your event summary.";
+for(const row of Array.isArray(report.fields)?report.fields:[]){
+ if(!Array.isArray(row)||row.length<2)continue;
+ const tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");
+ th.textContent=String(row[0]);td.textContent=String(row[1]);tr.append(th,td);document.getElementById("details").append(tr);
+}
+for(const item of Array.isArray(report.followups)?report.followups:[]){
+ const li=document.createElement("li"),box=document.createElement("span"),label=document.createElement("span");
+ box.className="box";box.setAttribute("aria-hidden","true");label.textContent=String(item);li.append(box,label);document.getElementById("followups").append(li);
+}
+document.getElementById("save").addEventListener("click",()=>window.print());
+document.getElementById("back").addEventListener("click",()=>location.href="/");
+</script>
+</body>
+</html>
