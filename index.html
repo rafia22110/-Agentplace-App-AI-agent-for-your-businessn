@@ -593,7 +593,7 @@ $('[data-source="special"]').click();
 }
 @media(prefers-reduced-motion:reduce){.agentplace-launcher.agentplace-inviting{animation:none}}
 </style>
-<script id="agentplace-sdk" src="https://agentplace.io/admin/embed/v1.js" data-agent-url="https://flpqnd3pcejr.run.agentplace.io/" data-controls="input" async></script>
+<script id="agentplace-sdk" src="https://agentplace.io/admin/embed/v1.js" data-agent-url="https://flpqnd3pcejr.run.agentplace.io/" data-controls="input" data-persistence="none" async></script>
 <script id="agentplace-site-embed-bridge">
 (() => {
   const launcher = document.getElementById("agentplace-launcher");
@@ -619,7 +619,8 @@ $('[data-source="special"]').click();
     if (assistant || !window.AgentplaceAssistant) return;
     assistant = window.AgentplaceAssistant.init({
       agentUrl: sdk.dataset.agentUrl,
-      controls: sdk.dataset.controls
+      controls: sdk.dataset.controls,
+      persistence: sdk.dataset.persistence
     });
     assistant.on("closed", () => showInput(false));
     assistant.on("voicechange", event => { voiceActive = event.active; });
